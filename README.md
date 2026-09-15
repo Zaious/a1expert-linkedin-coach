@@ -94,7 +94,7 @@ this is exactly the kind of project that gets better from more people hitting mo
 ## Install
 
 Copy `SKILL.md` and `references/` into your Claude Code skills directory (typically
-`~/.claude/skills/linkedin-profile-editor/`). Requires the `claude-in-chrome` MCP tools and a
+`~/.claude/skills/claude-linkedin-profiler/`). Requires the `claude-in-chrome` MCP tools and a
 Chrome profile already logged into LinkedIn as the profile owner.
 
 ## License

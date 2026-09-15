@@ -6,7 +6,7 @@ tools themselves, observed across multiple live-profile-editing skills. If you'r
 using a skill that fills in web forms in someone's real, logged-in browser session, this is
 the base layer underneath whatever site-specific quirks that skill also documents.
 
-**Canonical copy of this file lives in `linkedin-profile-editor/references/`.** Other local
+**Canonical copy of this file lives in `claude-linkedin-profiler/references/`.** Other local
 skills (e.g. `job104-resume-editor`) reference it by path rather than duplicating it. If this
 content is ever split into a separately-published repo per skill, each published repo should
 carry its own copy — don't leave a cross-repo path reference in anything meant to run

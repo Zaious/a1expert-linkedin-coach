@@ -1,5 +1,5 @@
 ---
-name: linkedin-profile-editor
+name: claude-linkedin-profiler
 description: |
   Edit or reconcile a LinkedIn profile (headline, About, Experience, Publications,
   Projects, Skills, Featured) through browser automation, driving the profile owner's

@@ -79,7 +79,7 @@ skill 本身只要求「一個事實來源」——不要求這個來源一定�
 ## 安裝
 
 把 `SKILL.md` 和 `references/` 複製到你的 Claude Code skills 目錄(通常是
-`~/.claude/skills/linkedin-profile-editor/`)。需要 `claude-in-chrome` MCP 工具,以及一個已經
+`~/.claude/skills/claude-linkedin-profiler/`)。需要 `claude-in-chrome` MCP 工具,以及一個已經
 用檔案本人身分登入 LinkedIn 的 Chrome profile。
 
 ## 授權條款
