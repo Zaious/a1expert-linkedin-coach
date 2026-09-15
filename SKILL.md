@@ -1,30 +1,18 @@
 ---
 name: claude-linkedin-profiler
 description: |
-  Edit or reconcile a LinkedIn profile (headline, About, Experience, Publications,
-  Projects, Skills, Featured) through browser automation, driving the profile owner's
-  own logged-in Chrome session via the claude-in-chrome MCP tools. Captures LinkedIn-specific
-  UI quirks discovered through hands-on editing sessions: which sections have real bilingual
-  per-language edit tabs and which silently only support one language, the tab-switch trap
-  that discards unsaved edits, the "update profile headline" checkbox that overwrites a
-  carefully written headline when you add a new position unless you catch it, native
-  <select> dropdowns that ignore coordinate clicks, and a recurring text-corruption pattern
-  where typed input drops characters (especially the second of a double letter) that requires
-  chunked typing with zoom-verification. Also carries a positioning/copywriting layer —
-  headline formulas, About-section structure, section-by-section benchmarks, and a
-  ruthless-pruning framework for deciding what a profile should actually say — for when the
-  task is deciding content, not just typing it in. Also handles the case where there's no
-  ready source of truth at all: drafting a profile from a pile of raw material (a resume,
-  papers, project repo links, an autobiography, facts typed straight into chat) and getting
-  the user's sign-off before anything gets typed in.
-  Use this skill whenever the user asks to update, sync, reconcile, rewrite, fill gaps in, or
-  build from scratch their LinkedIn profile — especially when the source of truth is a resume,
-  CV, biography system, another platform, or just a pile of unsorted material (e.g. "make
-  LinkedIn match my 104 resume", "add this paper to LinkedIn", "my LinkedIn is out of date",
-  "rewrite my headline", "review my profile", "optimize my About section", "here's my resume
-  and some papers, build me a LinkedIn profile"). Requires the claude-in-chrome MCP tools (computer, navigate,
-  find, browser_batch, tabs_context_mcp) to already be loaded/available in the session — if
-  they are deferred, load them with ToolSearch first.
+  Edit, reconcile, or build a LinkedIn profile (headline, About, Experience, Publications,
+  Projects, Skills, Featured) through browser automation via the claude-in-chrome MCP tools,
+  driving the profile owner's own logged-in Chrome session. Handles LinkedIn's real UI
+  traps — bilingual per-language edit tabs, a headline that gets silently auto-overwritten,
+  native dropdowns, a recurring text-corruption bug — plus a positioning layer (headline/About
+  formulas, section benchmarks, a pruning framework) for deciding what the profile should say,
+  and a materials-intake path for drafting from raw resume/paper/repo material when there's no
+  source of truth yet.
+  Use whenever the user wants to update, sync, reconcile, rewrite, or build their LinkedIn
+  profile — e.g. "make LinkedIn match my resume", "add this paper to LinkedIn", "rewrite my
+  headline", "review my profile", "here's my resume, build me a LinkedIn profile". Requires
+  the claude-in-chrome MCP tools — load via ToolSearch if deferred.
 compatibility: Requires claude-in-chrome MCP tools (computer, navigate, find, browser_batch, tabs_context_mcp). Assumes the user is already logged into LinkedIn in the driven Chrome profile.
 ---
 

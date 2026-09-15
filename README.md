@@ -1,4 +1,4 @@
-# LinkedIn Profile Editor — a Claude Code skill
+# Claude LinkedIn Profiler
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
