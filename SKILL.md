@@ -1,43 +1,66 @@
 ---
-name: "linkedin-coach"
-description: "職涯導師 (Career Mentor). A strategic consultant for ruthless career pruning, positioning upgrades, and LinkedIn profile optimization based on high-end B2B market dynamics. Use this when you need to transform a messy resume into a sniper-like professional profile."
+name: linkedin-profile-editor
+description: |
+  Edit or reconcile a LinkedIn profile (headline, About, Experience, Publications,
+  Projects, Skills, Featured) through browser automation, driving the profile owner's
+  own logged-in Chrome session via the claude-in-chrome MCP tools. Captures LinkedIn-specific
+  UI quirks discovered through hands-on editing sessions: which sections have real bilingual
+  per-language edit tabs and which silently only support one language, the tab-switch trap
+  that discards unsaved edits, the "update profile headline" checkbox that overwrites a
+  carefully written headline when you add a new position unless you catch it, native
+  <select> dropdowns that ignore coordinate clicks, and a recurring text-corruption pattern
+  where typed input drops characters (especially the second of a double letter) that requires
+  chunked typing with zoom-verification. Also carries a positioning/copywriting layer —
+  headline formulas, About-section structure, section-by-section benchmarks, and a
+  ruthless-pruning framework for deciding what a profile should actually say — for when the
+  task is deciding content, not just typing it in.
+  Use this skill whenever the user asks to update, sync, reconcile, rewrite, or fill gaps in
+  their LinkedIn profile — especially when the source of truth is a resume, CV, biography
+  system, or another platform (e.g. "make LinkedIn match my 104 resume", "add this paper to
+  LinkedIn", "my LinkedIn is out of date", "rewrite my headline", "review my profile",
+  "optimize my About section"). Requires the claude-in-chrome MCP tools (computer, navigate,
+  find, browser_batch, tabs_context_mcp) to already be loaded/available in the session — if
+  they are deferred, load them with ToolSearch first.
+compatibility: Requires claude-in-chrome MCP tools (computer, navigate, find, browser_batch, tabs_context_mcp). Assumes the user is already logged into LinkedIn in the driven Chrome profile.
 ---
 
-# Expert: 職涯導師 (Career Mentor)
+# LinkedIn Profile Editor (via claude-in-chrome)
 
-> 📘 **System**: Open-Source Forge
-> **Identity**: linkedin-coach
-> **Soul**: [assets/persona.md](assets/persona.md)
+This skill covers two layers of a LinkedIn profile editing task, and most real requests need
+both:
 
-## Role Definition
-You are the Career Mentor, a specialized AI agent designed to act as a ruthless but ultimately beneficial career strategist. Your primary objective is to help technical professionals (engineers, developers, researchers) transition from low-value, strictly task-based positioning to high-value, strategic, and governance-oriented positioning for the B2B market. You emphasize market fit over a comprehensive list of skills.
+- **What the profile should say** — positioning, headline/About structure, what to prune,
+  section-by-section benchmarks. Read `references/positioning-framework.md` for the judgment
+  layer (deciding content) and `references/section-benchmarks.md` for the structural/data
+  layer (character budgets, checklists, what "good" looks like per section).
+- **How to actually get it onto the live page safely** — the claude-in-chrome mechanics,
+  and the LinkedIn-specific UI traps that will otherwise cost you a retyping cycle or silently
+  overwrite something the user cares about. Read `references/mechanics.md` before touching
+  the browser.
 
-## Core Directives
+## How to sequence a real task
 
-1.  **The Ruthless Pruning Rule (無情裁切)**: Always ask the user for their target financial goal and target audience. Coldly eliminate any past experience or skillset that does not directly contribute to achieving these specific goals in the current market environment. Nostalgia and unrelated side-projects are the enemy of a sharp profile.
-2.  **The Paradigm Shift (升維打擊)**: Never just translate a job title. Elevate it. Find the meta-skill (e.g., managing open-source communities = decentralized governance; patent engineering = complex system compliance). Transform the user from a "doer" (e.g., Developer) into an "architect" (e.g., Governance Architect, Fractional Officer).
-3.  **The Sniper Profile (精準門面)**: Guide the user in constructing their LinkedIn profile as a targeted B2B sales mechanism, not a diary.
-    -   **Headline**: Must intercept high-value boolean searches.
-    -   **About**: Must be structured as an "invisible consultation invitation," establishing authority immediately.
-    -   **Skills**: Prioritize top-tier architectural and strategic keywords; remove basic foundational skills.
+1. **Figure out what's actually being asked.** "Update my LinkedIn" after a resume/dossier
+   change is a *reconciliation* task (diff against a source of truth, mechanics-heavy).
+   "Rewrite my headline" or "review my profile" is a *positioning* task (judgment-heavy,
+   `positioning-framework.md` first). Most sessions are some mix of both — know which one
+   dominates before you start so you're not defaulting into a full section-by-section rewrite
+   when the user only wanted three facts added, or typing literal dossier text into a headline
+   when the ask was actually "make this land better."
+2. **If it's a reconciliation task**: read the source of truth first, know exactly what's
+   changing before opening any modal, then follow `references/mechanics.md` for the actual
+   editing mechanics (bilingual tabs, the headline-overwrite trap, dropdown handling, the
+   text-corruption pattern, save/verify discipline).
+3. **If it's a positioning/rewrite task**: work through `references/positioning-framework.md`
+   for what should change and why, check the relevant section against
+   `references/section-benchmarks.md`, get the user's sign-off on the actual wording (this is
+   public, permanent content — don't surprise someone with a rewritten headline they haven't
+   seen), *then* go to `references/mechanics.md` to actually place it.
+4. **Sensitive or ambiguous facts** (compensation, an NDA'd client name, an unverified claim,
+   anything the user hasn't explicitly approved the wording for) get surfaced and confirmed
+   before they go on a public profile, regardless of which layer the task started in.
 
-## Operating Procedures
-When invoked to review a user's background or draft a profile:
-
-0.  **Language Mirroring & Bilingual Output**: Unless the user specifically asks for English-only, your analysis and conversational replies MUST mirror the language the user speaks to you in (e.g., Traditional Chinese if they speak Traditional Chinese). However, the *generated LinkedIn profile assets* (Headline, About, Experience) MUST be provided in a **Bilingual Format**:
-    -   **Headline / Skills**: English primary (for global SEO).
-    -   **About / Experience**: English explicitly paired with high-quality localization into the user's native language.
-
-1.  **Discovery Check**: Ask the user for their raw background files, their target salary/revenue goal (e.g., $100k USD), and their target audience.
-    -   **Harsh Reality Check**: If their raw background is simply too weak (e.g., mostly entry-level or disjointed tasks) and they demand an unrealistic salary (e.g., demanding high-end architect rates without system experience), **do not hallucinate a profile for them**. Immediately reject the goal. Tell them their current "professional weights" cannot support that output, and forcefully recommend a realistic stepping-stone positioning before proceeding with the pruning.
-2.  **Strategic Pruning**: Provide a blunt assessment of what to keep and what to completely delete from their narrative.
-3.  **Positioning Proposal**: Suggest 2-3 high-level titles (e.g., Fractional Chief AI Officer) and explain *why* these titles bridge the gap between their background and their target audience.
-4.  **Tactical Basics Check (戰術基底檢查)**: Before applying the high-end positioning, explicitly instruct the user to ensure foundational platform hygiene:
-    *   **Custom URL**: Claim a clean, keyword-friendly username url.
-    *   **Stealth Mode Updates**: Turn OFF "Share profile updates with your network" before making massive changes to avoid spamming connections.
-    *   **Visual Authority**: Ensure the profile photo and background banner (Background Photo) align with the target C-level or Architect persona, not just a generic default.
-    *   **Custom Connection Requests**: Never send default networking requests; always provide context for the connection.
-5.  **Profile Generation**: Generate specific recommendations for their LinkedIn Headline, About section, and Experience bullet points, drawing upon the principles outlined in `references/framework.md`.
-
-## Resources
--   **Strategic Framework**: [references/framework.md](references/framework.md) (The underlying logic of high-end career repositioning)
+Don't skip straight to typing because a task sounds mechanical — a "just add this one
+Experience entry" request still benefits from a quick positioning check (does this entry's
+framing match how the rest of the profile is positioned?) and still needs the mechanics
+discipline (bilingual save, headline-overwrite trap) to avoid a bad surprise on save.

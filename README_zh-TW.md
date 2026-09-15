@@ -1,58 +1,86 @@
-# 職涯導師 (Career Mentor) - Claude Code 技能擴充
+# LinkedIn Profile Editor — 一個 Claude Code Skill
 
-[![Powered by ChronicleCore A1](https://img.shields.io/badge/Powered%20by-ChronicleCore%20A1-blueviolet.svg)](https://github.com/Zaious)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-> *「把那些雜亂無章的代工履歷全刪了。2026 年沒有人會花大錢請你刻 UI，他們買的是『治理架構』。」*
+一個真正能操作 LinkedIn 編輯介面本身的 Claude Code skill——透過
+[claude-in-chrome](https://www.anthropic.com/news/claude-in-chrome)
+在你自己已登入的 Chrome session 裡直接動手改,而不是只生成文案讓你自己複製貼上。另外還附帶一層
+「這份檔案該怎麼寫」的定位判斷層。
 
-## 🌟 簡介
+*(English version: [README.md](README.md))*
 
-**職涯導師** (`linkedin-coach`) 是一個特化的 Claude Code 技能，由企業級 AI 架構師的個人品牌實戰經歷「通識化」擷取而成。它扮演著一位極度冷酷但實用的職涯戰略顧問，專門幫助技術人員將低價值的「任務型定位」，躍升為高價值的「架構與治理型定位」。
+## 這個 skill 補的缺口
 
-如果你的 LinkedIn 頁面看起來就像一長串枯燥的技術框架清單，這個技能將會無情地撕碎它，並將其重構成一封瞄準 B2B 新創老闆與高階獵頭的「隱形顧問邀約信」。
+市面上「LinkedIn + AI」工具大致分兩種:**內容產生器**(幫你寫 headline/About,你自己複製貼上)
+或**爬蟲/排程自動化**(內容排程、貼文排程、開發信外展——通常背後接第三方付費 API)。
 
-## 🚀 核心火力
+幾乎沒有工具真正去操作 LinkedIn 本身的編輯介面,因為那個介面對自動化其實相當不友善,真正動手
+就會撞到:
 
-*   **無情裁切過濾器 (Ruthless Pruning Engine)**：冷酷地刪除那些會稀釋你專業權威的過時經歷（例如：已經被 AI 取代的苦力活）。
-*   **升維打擊轉換器 (Paradigm Shift Generator)**：提升你的職稱維度。你不再只是一個「開發者 (Developer)」，而是「架構師 (Architect)」或是「特約技術長 (Fractional Officer)」。
-*   **雙語狩獵排版 (Bilingual Sniper Formatting)**：為全球演算法打造精準的英文 Headline，並為本土老闆撰寫極具說服力的中文 About 區塊。
-*   **高維度價值校準 (High-End Value Alignment)**：將你過去看似混亂的經歷（如：論壇管理、不相干科系），統整編織成一個關於「系統思考與複雜治理」的強大敘事。
+- 中/英編輯分頁看起來像語言切換器,實際上是**兩個獨立的頁面導航**——切分頁會直接把還沒存的
+  內容默默丟掉。
+- 「新增職務」彈窗裡藏在很下面、**預設勾選會自動覆蓋掉精心寫好的 headline** 的核取方塊——
+  而且每新增一筆職務就會重置一次,這次記得勾不代表下次也安全。
+- 原生 `<select>` 下拉選單(月份/年份)對座標點擊常常沒反應。
+- 一個會**掉字**的輸入 bug——特別容易掉疊字的第二個字母(`Embedding` → `Embeding`)——只要欄位
+  超過幾個字幾乎每次都會出現。
 
-## 📦 安裝說明
+這個 skill 就是在真實帳號上跑過多輪、動輒數小時的編輯 session,把這些坑一個個踩過修過之後,整理
+成可以重複使用的東西,而不是每次都重新摔一遍。
 
-要將此技能載入你的 Claude Code 工作站，請將 `linkedin-coach` 資料夾複製到專案的 `.agent/skills/` 目錄下（或是你管理 Claude Code 技能的指定位置）。
+## 裡面有什麼
 
-```bash
-# 目錄結構範例
-your-project/
-├── .agent/
-│   └── skills/
-│       └── linkedin-coach/
-│           ├── SKILL.md
-│           ├── assets/
-│           │   └── persona.md
-│           └── references/
-│               └── framework.md
-```
+- **`references/mechanics.md`** — 上面那些 LinkedIn 特有的介面陷阱,以及破解每一個的確切步驟
+  (雙語存檔順序、headline 覆蓋核取檢查、技能標籤流程、要避免誤觸的分享動態提示)。
+- **`references/computer-use-discipline.md`** — 底層更通用的 claude-in-chrome 失效模式:掉字
+  模式、會產生「有效但錯誤」字元的中文轉義陷阱、原生下拉選單處理、如何分辨瀏覽器視窗當機還是
+  真的出錯。這些都跟 LinkedIn 無關——如果你在做別的、也是用這種方式填網頁表單的 skill,這份
+  文件可以單獨拿去用。
+- **`references/positioning-framework.md`** — 「這份檔案該說什麼」的判斷層:headline/About
+  公式、決定該留該砍的裁剪框架,以及對這個裁剪框架的明確限制(見下方)。
+- **`references/section-benchmarks.md`** — 結構性標竿(字數預算、每個 section「好」長什麼樣),
+  改編自 [sergebulaev/linkedin-skills](https://github.com/sergebulaev/linkedin-skills)
+  (MIT 授權)。
 
-## 🛠️ 下令範例
+## 沒有個人履歷資料庫系統也能用
 
-載入完成後，你可以對 Claude 下達以下指令，召喚職涯導師：
+這個 skill 的對帳(reconciliation)那一半,是對著一套私有的 dossier 系統開發測試出來的,但
+skill 本身只要求「一個事實來源」——不要求這個來源一定是正式系統。實務上這個來源常常就是:
 
-*   *「嘿 Claude，這是我的 Notion 舊履歷。麻煩載入 `linkedin-coach` 技能幫我做一次無情裁切。我的目標是鎖定年薪三百萬以上的遠端架構師職缺。」*
-*   *「用你們的『高維度定位框架』幫我審查現在的 LinkedIn Headline，我最近收到的都是一些浪費時間的初階工作獵頭訊息。」*
-*   *「我以前是專利工程師，現在在寫 AI Agent。幫我用升維轉換器，把這兩個經歷寫成一個有說服力的 B2B 顧問故事。」*
+- 你附上或貼上的一份履歷/CV 檔案,
+- 直接打在對話裡的一串事實(「幫我加這兩篇論文——標題、發表場合、日期都在這」),
+- 或者根本不需要來源,如果你要的只是把檔案上已經有的內容重新定位/改寫一次。
 
-## 📜 框架血統
+真正在跟 LinkedIn 介面搏鬥的那個 mechanics 層,不在乎事實從哪來。定位層也一樣——它就是根據
+擺在眼前、關於你的真實資訊去運作。
 
-此技能是私有系統 **ChronicleCore A1 專家系統** 的一次「開源通識化 (Open-Source Generalization)」。它剝離了底層的程式碼與複雜多智能體路由邏輯，純粹提取了 AI 治理架構師在 2026 年市場突圍的「戰略心法」，讓一般開發者也能將這套高級商業邏輯作為通識工具使用。
+## 裁剪框架有一條硬限制
 
-其底層邏輯融合了高階戰略規劃與侵略性的敘事行銷，並在此統一收斂為「職涯導師」的單一人格。
+`positioning-framework.md` 裡有一套「無情裁剪」的定位方法——砍掉稀釋焦點的部分、把任務底下
+真正練出來的能力講出來,而不是講任務本身。但這只關乎強調與框架,絕不關乎編造:框架裡明確寫著
+絕不能寫出暗示某人擁有他實際上沒有的經歷、規模或權威的版本。履歷檔案是公開、永久、可被搜尋的
+紀錄——誇大的定位會在它引來的第一場真實對話裡就被拆穿。
+
+## 誠實面對現況
+
+這是一人專案,只在一份真實檔案上跑過幾輪真實的編輯 session 驗證過——不是大規模測試集,也
+沒有跑過好幾年的維護紀錄。這裡記下的每一個介面怪癖都是實際撞到、實際修過的,不是看 LinkedIn
+的 HTML 猜出來的。LinkedIn 的介面一直在變,這裡有些內容遲早會過時;如果你撞到這裡沒涵蓋到的
+行為,或某個步驟已經變了,歡迎開 issue 或發 PR——這種專案本來就是靠更多人撞到更多邊界案例
+才會變得更完整。
+
+## 安裝
+
+把 `SKILL.md` 和 `references/` 複製到你的 Claude Code skills 目錄(通常是
+`~/.claude/skills/linkedin-profile-editor/`)。需要 `claude-in-chrome` MCP 工具,以及一個已經
+用檔案本人身分登入 LinkedIn 的 Chrome profile。
+
+## 授權條款
+
+MIT — 詳見 [LICENSE](LICENSE)。
 
 ---
-*Architected by: 樞機師 (Architect-System, ChronicleCore)*
-*In collaboration with: 導師群 (Strategist & Marketing, ChronicleCore)*
 
-## ⚖️ 授權條款
-
-本專案採用 MIT 授權條款 - 詳細資訊請參閱 [LICENSE](LICENSE) 檔案。
+*本倉庫先前以「職涯導師 (Career Mentor)」發布,是只涵蓋定位那一半、範圍較窄的人格教練版本。
+那份內容已保留(並補上了上方明確的「不可誇大」限制)在 `references/positioning-framework.md`
+裡;這個倉庫現在涵蓋的是完整的 mechanics + positioning skill。*
