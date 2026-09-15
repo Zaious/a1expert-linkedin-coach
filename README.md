@@ -32,6 +32,11 @@ a real profile — turned into something reusable instead of relearned from scra
 
 ## What's inside
 
+- **`references/material-intake.md`** — for when there's no ready source of truth at all: how
+  to draft a profile from a pile of raw material (a resume, papers, project repo links, an
+  autobiography, facts typed straight into chat) and get the user's sign-off on the draft
+  before anything gets typed in. Deliberately lightweight — a one-shot draft-and-confirm pass,
+  not a structured fact database.
 - **`references/mechanics.md`** — the LinkedIn-specific UI traps above, and the exact
   procedure that defeats each one (bilingual save order, the headline-overwrite check, the
   skill-tagging flow, the share-to-network prompt you don't want to trigger by accident).
@@ -56,6 +61,11 @@ source to be a formal system. In practice that source is just as often:
 - a resume or CV file you attach or paste,
 - a plain list of facts typed straight into chat ("add these two papers — here's the title,
   venue, and date for each"),
+- a pile of unsorted material — a resume, some papers, project repo links, an autobiography —
+  handed over as-is; `references/material-intake.md` covers drafting from that directly, then
+  confirming the draft with you before anything gets typed in (it doesn't need to be perfect
+  on the first pass — the expected workflow is a light human edit before it ships, same as any
+  other Claude-drafted text),
 - or nothing at all, if what you actually want is a positioning/rewrite pass on content
   that's already on the profile.
 
